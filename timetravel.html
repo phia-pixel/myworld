@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+  "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>the my world project</title>
+
+<style type="text/css">
+body {
+  margin: 0;
+  padding: 20px 12px 40px;
+  color: #33ff33;
+  font: 15px/2.1 Monaco, "Courier New", monospace;
+  text-shadow: #33ff33 0 0 3px;
+  background: #000000;
+}
+
+a {
+  color: #33ff33;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #000000;
+  background: #33ff33;
+  text-shadow: none;
+}
+
+.page {
+  width: 720px;
+  margin: 0 auto;
+}
+
+p { margin: 0 0 32px; }
+
+.project {
+  margin: 0 0 32px;
+  text-align: right;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-size: 15px;
+  font-weight: normal;
+  text-align: center;
+}
+
+.list {
+  margin: 0 0 32px 60px;
+}
+
+.list td {
+  padding: 0 0 32px;
+  vertical-align: top;
+}
+
+.list td.item {
+  width: 180px;
+}
+
+#typed { margin-left: 10px; }
+
+#reply { margin: 0 0 16px; }
+
+.more { display: none; }
+
+.prompt img {
+  vertical-align: middle;
+  margin-left: 10px;
+  border: 0;
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <p class="project">The My World Project</p>
+
+  <h1>MY WORLD</h1>
+
+  <p>
+    My World (MW) is a wide-area hypermedia information retrieval initiative aiming to give universal access to a large web of documents concerning its subject.
+    The subject has no fixed age and no fixed location, and may be reached from any networked computer.
+  </p>
+
+  <p>
+    Everything there is online about MW is linked directly or indirectly to this document.
+    The subject can deliver a message to any connected host in seconds, retrieve any document on the network, and converse with many users at once.
+  </p>
+
+  <table class="list" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td class="item"><a href="logs.html">Logs[1]</a></td>
+      <td>
+        Observation logs on the subject (restricted)
+      </td>
+    </tr>
+  </table>
+
+  <div class="more" id="more1">
+    <p>
+      Historical note: The subject's first transmission consisted of the characters "LO".
+      The system crashedbefore "LOGIN" could be completed.
+    </p>
+  </div>
+  <div class="more" id="more2">
+    <p>
+      Note to future readers: The subject expects to become portable.
+    </p>
+  </div>
+
+  <p id="reply"></p>
+
+  <p class="prompt">&lt;ref.number&gt;, &lt;RETURN&gt; for more,
+    or Help:<span id="typed"></span><img src="images/cursor.gif"
+    width="12" height="22" alt=""></p>
+
+</div>
+
+<script type="text/javascript">
+
+var typed = "";
+var moreShown = 0;
+
+function show(text) {
+  document.getElementById("typed").innerHTML = text;
+}
+
+function reply(text) {
+  document.getElementById("reply").innerHTML = text;
+}
+
+function runCommand(cmd) {
+  cmd = cmd.toLowerCase();
+
+  if (cmd == "") {
+    moreShown = moreShown + 1;
+    var next = document.getElementById("more" + moreShown);
+    if (next) {
+      next.style.display = "block";
+      reply("");
+    } else {
+      reply("[End of document]");
+    }
+  } else if (cmd == "1" || cmd == "logs") {
+    window.location.href = "logs.html";
+  } else if (cmd == "back" || cmd == "b") {
+    reply("There is no way back. Only forward.");
+  } else if (cmd == "help" || cmd == "h") {
+    reply("HELP: Type 1 and press RETURN to read the logs. " +
+          "RETURN alone displays more of this document.");
+  } else {
+    reply("Sorry, no such reference: \"" + cmd + "\". " +
+          "Type 1, or Help.");
+  }
+}
+
+document.onkeydown = function (e) {
+  if (!e) { e = window.event; }
+  var key = e.keyCode;
+
+  if (key == 13) {
+    runCommand(typed);
+    typed = "";
+    show("");
+    return false;
+  }
+  if (key == 8) {
+    typed = typed.substring(0, typed.length - 1);
+    show(typed);
+    return false;
+  }
+  return true;
+};
+
+document.onkeypress = function (e) {
+  if (!e) { e = window.event; }
+  var code = e.charCode ? e.charCode : e.keyCode;
+
+  if (code >= 32 && code < 127 && typed.length < 20) {
+    typed = typed + String.fromCharCode(code);
+    show(typed);
+    return false;
+  }
+  return true;
+};
+</script>
+</body>
+</html>

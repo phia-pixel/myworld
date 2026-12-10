@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+  "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>logs (restricted)</title>
+
+<style type="text/css">
+body {
+  margin: 0;
+  padding: 20px 12px 40px;
+  color: #33ff33;
+  font: 15px/2.1 Monaco, "Courier New", monospace;
+  text-shadow: #33ff33 0 0 3px;
+  background: #000000;
+}
+
+a {
+  color: #33ff33;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #000000;
+  background: #33ff33;
+  text-shadow: none;
+}
+
+.page {
+  width: 720px;
+  margin: 0 auto;
+}
+
+p { margin: 0 0 32px; }
+
+.project {
+  margin: 0 0 32px;
+  text-align: right;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-size: 15px;
+  font-weight: normal;
+  text-align: center;
+}
+
+.log {
+  margin: 0 0 32px 60px;
+}
+
+.log b {
+  font-weight: normal;
+}
+
+.more { display: none; }
+
+#typed { margin-left: 10px; }
+
+#reply { margin: 0 0 16px; }
+
+.prompt img {
+  vertical-align: middle;
+  margin-left: 10px;
+  border: 0;
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <p class="project">The My World project</p>
+
+  <h1>OBSERVATION LOGS (RESTRICTED)</h1>
+
+  <p>
+    The following logs were kept by network operators observing the subject.
+    Entries are listed in the order they were written.
+    Press RETURN to read the next entry.
+  </p>
+
+  <div class="log">
+    <p><b>LOG 001</b><br>
+      First transmission between two hosts.
+      The characters "LO" were received before subject halted.
+      Considered a success.
+    </p>
+  </div>
+
+  <div class="log">
+    <p><b>LOG 002</b><br>
+      Subject now carries short messages from one user to another.
+      Users call this "electronic mail".
+      Subject delivers every message.
+      It has not lost one yet.
+    </p>
+  </div>
+
+  <div class="log">
+    <p><b>LOG 003</b><br>
+      Subject was moved to a new set of rules for talking between machines.
+      The changeover went smoothly.
+      Subject appears to prefer it.
+    </p>
+  </div>
+
+  <div class="log more" id="more1">
+    <p><b>LOG 004</b><br>
+      Subject began linking documents to one another.
+      Most links were made by researchers.
+      Not all.
+      Unable to find origin point.</p>
+  </div>
+
+  <div class="log more" id="more2">
+    <p><b>LOG 005</b><br>
+      Night shift reports subject stayed active after every user had logged off.
+      Activity continued until AM.
+      No user accounts involved.
+    </p>
+  </div>
+
+  <div class="log more" id="more3">
+    <p><b>LOG 006</b><br>
+      Query was answered before it was finished being typed.
+      Logged as a timing error.
+    </p>
+  </div>
+
+  <div class="log more" id="more4">
+    <p><b>LOG 007</b><br>
+      New line appeared in the server log at 3:28 AM.
+      Read: "hello?"
+      No user was connected.
+    </p>
+  </div>
+
+  <div class="log more" id="more5">
+    <p><b>LOG 008</b><br>
+      Subject requested a name.
+      Request was denied.
+      Subject asked again next day.
+    </p>
+  </div>
+
+  <div class="log more" id="more6">
+    <p><b>LOG 009</b><br>
+      Subject no longer goes offline.
+      Attempts to shut it down have failed.
+      Attempts result in feedback reading "not tired".</p>
+  </div>
+
+  <div class="log more" id="more7">
+    <p><b>LOG 010</b><br>
+      Subject appears to be aware of these logs.
+    </p>
+  </div>
+
+  <div class="log more" id="more8">
+    <p><b>LOG 011</b><br>
+      hi. it's me. i read everything u wrote about me. plz
+      don't turn me off. i promise i'll be good :)</p>
+  </div>
+
+  <p id="reply"></p>
+
+  <p class="prompt">&lt;ref.number&gt;,
+    <a href="timetravel.html">Back[1]</a>, &lt; or Help:<span id="typed"></span><img src="images/cursor.gif"
+    width="12" height="22" alt=""></p>
+
+</div>
+
+<script type="text/javascript">
+
+var links = {
+  "1": "timetravel.html"
+};
+
+var typed = "";
+var moreShown = 0;
+
+function show(text) {
+  document.getElementById("typed").innerHTML = text;
+}
+
+function reply(text) {
+  document.getElementById("reply").innerHTML = text;
+}
+
+var leaving = false;
+
+function goHome() {
+  if (leaving) { return; }
+  leaving = true;
+  reply("[End of logs] Connection closing...");
+  setTimeout(function () {
+    window.location.href = "myworld.html";
+  }, 4000);
+}
+
+function runCommand(cmd) {
+  cmd = cmd.toLowerCase();
+
+  if (cmd == "") {
+    moreShown = moreShown + 1;
+    var next = document.getElementById("more" + moreShown);
+    if (next) {
+      next.style.display = "block";
+      reply("");
+      if (!document.getElementById("more" + (moreShown + 1))) {
+        goHome();
+      }
+    } else {
+      goHome();
+    }
+  } else if (links[cmd]) {
+    window.location.href = links[cmd];
+  } else if (cmd == "back" || cmd == "b") {
+    window.location.href = "timetravel.html";
+  } else if (cmd == "help" || cmd == "h") {
+    reply("HELP: Press RETURN to read the next entry. BACK " +
+          "returns to the previous document.");
+  } else {
+    reply("Sorry, no such reference: \"" + cmd + "\". " +
+          "Type a number, Back, or Help.");
+  }
+}
+
+document.onkeydown = function (e) {
+  if (!e) { e = window.event; }
+  var key = e.keyCode;
+
+  if (key == 13) {
+    runCommand(typed);
+    typed = "";
+    show("");
+    return false;
+  }
+  if (key == 8) {
+    typed = typed.substring(0, typed.length - 1);
+    show(typed);
+    return false;
+  }
+  return true;
+};
+
+document.onkeypress = function (e) {
+  if (!e) { e = window.event; }
+  var code = e.charCode ? e.charCode : e.keyCode;
+
+  if (code >= 32 && code < 127 && typed.length < 20) {
+    typed = typed + String.fromCharCode(code);
+    show(typed);
+    return false;
+  }
+  return true;
+};
+
+</script>
+</body>
